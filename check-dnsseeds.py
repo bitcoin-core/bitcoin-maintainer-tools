@@ -14,14 +14,14 @@ SEEDS_PER_NETWORK={
         "seed.bitcoin.sprovoost.nl",
         "dnsseed.emzy.de",
         "seed.bitcoin.wiz.biz",
-        "seed.mainnet.achownodes.xyz",
+        "seed.mainnet.achownodes.org",
     ],
     'testnet': [
         "testnet-seed.bitcoin.jonasschnelli.ch",
         "seed.tbtc.petertodd.net",
         "testnet-seed.bluematt.me",
         "seed.testnet.bitcoin.sprovoost.nl",
-        "seed.testnet.achownodes.xyz",
+        "seed.testnet.achownodes.org",
     ],
     'testnet4': [
         "seed.testnet4.bitcoin.sprovoost.nl",
@@ -29,7 +29,7 @@ SEEDS_PER_NETWORK={
     ],
     'signet': [
         "seed.signet.bitcoin.sprovoost.nl",
-        "seed.signet.achownodes.xyz"
+        "seed.signet.achownodes.org"
     ],
 }
 
