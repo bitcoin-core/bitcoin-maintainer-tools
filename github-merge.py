@@ -356,7 +356,7 @@ def main():
         sys.exit(3)
     try:
         subprocess.check_call([GIT,'--no-pager','log','-q','-1','refs/heads/'+head_branch], stdout=devnull, stderr=stdout)
-        head_commit = subprocess.check_output([GIT,'--no-pager','log','-1','--pretty=format:%H',head_branch]).decode('utf-8')
+        head_commit = subprocess.check_output([GIT,'rev-parse','--verify',head_branch+'^{commit}']).decode('utf-8').strip()
         assert len(head_commit) == 40
     except subprocess.CalledProcessError:
         print(f"ERROR: Cannot find head of pull request {pull_reference} on {host_repo_from}.", file=stderr)
@@ -380,7 +380,7 @@ def main():
         else:
             firstline = 'Merge {}'.format(pull_reference)
         message = firstline + '\n\n'
-        message += subprocess.check_output([GIT,'--no-pager','log','--no-merges','--topo-order','--pretty=format:%H %s (%an)',base_branch+'..'+head_branch]).decode('utf-8')
+        message += subprocess.check_output([GIT,'--no-pager','log','--no-show-signature','--no-merges','--topo-order','--pretty=format:%H %s (%an)',base_branch+'..'+head_branch]).decode('utf-8')
         message += '\n\nPull request description:\n\n  ' + body.replace('\n', '\n  ') + '\n'
         try:
             subprocess.check_call([GIT,'merge','-q','--commit','--no-edit','--no-ff','--no-gpg-sign','-m',message.encode('utf-8'),head_branch])
@@ -388,7 +388,7 @@ def main():
             print("ERROR: Cannot be merged cleanly.",file=stderr)
             subprocess.check_call([GIT,'merge','--abort'])
             sys.exit(4)
-        logmsg = subprocess.check_output([GIT,'--no-pager','log','--pretty=format:%s','-n','1']).decode('utf-8')
+        logmsg = subprocess.check_output([GIT,'--no-pager','log','--no-show-signature','--pretty=format:%s','-n','1']).decode('utf-8')
         if logmsg.rstrip() != firstline.rstrip():
             print("ERROR: Creating merge failed (already merged?).",file=stderr)
             sys.exit(4)
